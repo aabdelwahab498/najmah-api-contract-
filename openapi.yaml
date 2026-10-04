@@ -4,1149 +4,2603 @@ info:
   version: 2.0.0
   description: Canonical API contract for Najmah AI Story Platform production backend.
 servers:
-- url: /
+  - url: /api/v2
 components:
   securitySchemes:
     bearerAuth:
       type: http
       scheme: bearer
       bearerFormat: JWT
+  schemas:
+    __object:
+      type: object
+      properties:
+        success:
+          type: boolean
+        message:
+          type: string
+      required:
+        - success
+        - message
+    LoginDto:
+      type: object
+      properties:
+        email:
+          type: string
+        password:
+          type: string
+      required:
+        - email
+        - password
+    RegisterDto:
+      type: object
+      properties:
+        email:
+          type: string
+        password:
+          type: string
+        displayName:
+          type: object
+      required:
+        - email
+        - password
+        - displayName
+    VerifyEmailDto:
+      type: object
+      properties:
+        token_hash:
+          type: string
+        type:
+          $ref: "#/components/schemas/EmailOtpType"
+      required:
+        - token_hash
+        - type
+    ResendConfirmationDto:
+      type: object
+      properties:
+        email:
+          type: string
+      required:
+        - email
+    HealthResponse:
+      type: object
+      properties:
+        status:
+          type: object
+        version:
+          type: string
+        timestamp:
+          type: string
+      required:
+        - status
+        - version
+        - timestamp
+    ReadyResponse:
+      type: object
+      properties:
+        status:
+          type: object
+        database:
+          type: object
+        redis:
+          type: object
+        pythonAi:
+          type: object
+        providers:
+          type: object
+      required:
+        - status
+        - database
+        - redis
+        - pythonAi
+        - providers
+    VersionResponse:
+      type: object
+      properties:
+        version:
+          type: string
+        stage:
+          type: string
+      required:
+        - version
+        - stage
+    AdminActivateSubscriptionDto:
+      type: object
+      properties:
+        planId:
+          type: string
+      required:
+        - planId
+    CheckoutDto:
+      type: object
+      properties:
+        planId:
+          type: string
+      required:
+        - planId
+    ChildProfile:
+      type: object
+      properties:
+        id:
+          type: string
+        userId:
+          type: string
+        name:
+          type: string
+        age:
+          type: number
+        language:
+          type: string
+          enum:
+            - ar
+            - en
+            - de
+            - fr
+            - es
+            - it
+        interests:
+          type: array
+          items:
+            type: string
+        emotionalGoals:
+          type: array
+          items:
+            type: string
+        readingLevel:
+          type: string
+          enum:
+            - TODDLER
+            - EARLY_READER
+            - BEGINNER
+            - INTERMEDIATE
+            - ADVANCED
+        createdAt:
+          $ref: "#/components/schemas/Date"
+        updatedAt:
+          $ref: "#/components/schemas/Date"
+      required:
+        - id
+        - userId
+        - name
+        - age
+        - language
+        - interests
+        - emotionalGoals
+        - readingLevel
+        - createdAt
+        - updatedAt
+    CreateChildProfileDto:
+      type: object
+      properties:
+        name:
+          type: string
+        age:
+          type: number
+        language:
+          type: string
+          enum:
+            - ar
+            - en
+            - de
+            - fr
+            - es
+            - it
+        interests:
+          type: array
+          items:
+            type: string
+        emotionalGoals:
+          type: array
+          items:
+            type: string
+        readingLevel:
+          type: string
+          enum:
+            - TODDLER
+            - EARLY_READER
+            - BEGINNER
+            - INTERMEDIATE
+            - ADVANCED
+      required:
+        - name
+        - age
+        - language
+        - interests
+        - emotionalGoals
+        - readingLevel
+    UpdateChildProfileDto:
+      type: object
+      properties:
+        name:
+          type: object
+        age:
+          type: object
+        language:
+          type: object
+        interests:
+          type: object
+        emotionalGoals:
+          type: object
+        readingLevel:
+          type: object
+      required:
+        - name
+        - age
+        - language
+        - interests
+        - emotionalGoals
+        - readingLevel
+    MeResponse:
+      type: object
+      properties:
+        id:
+          type: string
+        email:
+          type: string
+        role:
+          type: string
+        roles:
+          type: array
+          items:
+            type: string
+        permissions:
+          type: array
+          items:
+            type: string
+      required:
+        - id
+        - email
+        - role
+        - roles
+        - permissions
+    GenerateNarrationDto:
+      type: object
+      properties:
+        character:
+          type: object
+        voice:
+          type: object
+      required:
+        - character
+        - voice
+    SynthesizeTtsDto:
+      type: object
+      properties:
+        text:
+          type: string
+        language:
+          type: string
+        character:
+          type: object
+      required:
+        - text
+        - language
+        - character
+    CreateMediaDto:
+      type: object
+      properties:
+        type:
+          $ref: "#/components/schemas/MediaType"
+        metadata:
+          type: object
+      required:
+        - type
+        - metadata
+    CharacterBible:
+      type: object
+      properties:
+        id:
+          type: object
+        storyId:
+          type: string
+        characterName:
+          type: string
+        role:
+          type: object
+        description:
+          type: object
+        age:
+          type: object
+        gender:
+          type: object
+        personality:
+          type: object
+        appearance:
+          $ref: "#/components/schemas/CharacterAppearance"
+        visualTraits:
+          $ref: "#/components/schemas/VisualTraits"
+        colorPalette:
+          type: object
+        clothing:
+          type: object
+        expressions:
+          type: object
+        referencePrompt:
+          type: object
+        version:
+          type: number
+        createdAt:
+          type: object
+        updatedAt:
+          type: object
+      required:
+        - id
+        - storyId
+        - characterName
+        - role
+        - description
+        - age
+        - gender
+        - personality
+        - appearance
+        - visualTraits
+        - colorPalette
+        - clothing
+        - expressions
+        - referencePrompt
+        - version
+        - createdAt
+        - updatedAt
+    TrialStoryResponseDto:
+      type: object
+      properties:
+        requestId:
+          type: string
+        teaser:
+          type: object
+        title:
+          type: string
+        pages:
+          type: array
+          items:
+            $ref: "#/components/schemas/TrialStoryPageDto"
+        totalPages:
+          type: number
+        shownPages:
+          type: number
+        sel_outcome:
+          type: object
+        fallbackUsed:
+          type: object
+      required:
+        - requestId
+        - teaser
+        - title
+        - pages
+        - totalPages
+        - shownPages
+        - sel_outcome
+        - fallbackUsed
+    CreateTrialStoryDto:
+      type: object
+      properties:
+        childName:
+          type: object
+        age:
+          type: number
+        theme:
+          type: string
+        language:
+          type: object
+        selGoal:
+          type: object
+      required:
+        - childName
+        - age
+        - theme
+        - language
+        - selGoal
+    StoryResponseDto:
+      type: object
+      properties:
+        id:
+          type: string
+        userId:
+          type: string
+        childId:
+          type: object
+        status:
+          type: string
+          enum:
+            - draft
+            - queued
+            - generating
+            - generated
+            - illustrating
+            - narrating
+            - completed
+            - failed
+        metadata:
+          type: object
+        title:
+          type: object
+        pages:
+          type: object
+        createdAt:
+          $ref: "#/components/schemas/Date"
+        updatedAt:
+          $ref: "#/components/schemas/Date"
+        story_id:
+          type: object
+        sel_outcome:
+          type: object
+        character_visual_hash:
+          type: object
+        age_band:
+          type: object
+        quality:
+          type: object
+        safety:
+          type: object
+        length:
+          type: object
+        passed:
+          type: object
+        regeneration_count:
+          type: object
+        blueprint:
+          type: object
+      required:
+        - id
+        - userId
+        - childId
+        - status
+        - metadata
+        - title
+        - pages
+        - createdAt
+        - updatedAt
+        - story_id
+        - sel_outcome
+        - character_visual_hash
+        - age_band
+        - quality
+        - safety
+        - length
+        - passed
+        - regeneration_count
+        - blueprint
+    CreateStoryRequestDto:
+      type: object
+      properties:
+        childId:
+          type: object
+        childName:
+          type: object
+        age:
+          type: object
+        theme:
+          type: string
+        selGoal:
+          type: string
+        emotionalFocus:
+          type: object
+        language:
+          type: string
+        customPrompt:
+          type: object
+        presetBlueprint:
+          type: object
+        readingLevel:
+          type: object
+        pageCount:
+          type: object
+        estimatedReadingTime:
+          type: object
+        preferences:
+          type: object
+      required:
+        - childId
+        - childName
+        - age
+        - theme
+        - selGoal
+        - emotionalFocus
+        - language
+        - customPrompt
+        - presetBlueprint
+        - readingLevel
+        - pageCount
+        - estimatedReadingTime
+        - preferences
+    StoryMetadata:
+      type: object
+      properties:
+        id:
+          type: string
+        userId:
+          type: string
+        childId:
+          type: object
+        status:
+          type: string
+          enum:
+            - draft
+            - queued
+            - generating
+            - generated
+            - illustrating
+            - narrating
+            - completed
+            - failed
+        language:
+          type: string
+        readingLevel:
+          type: string
+        theme:
+          type: string
+        selGoal:
+          type: string
+        pageCount:
+          type: number
+        estimatedReadingTime:
+          type: number
+        createdAt:
+          $ref: "#/components/schemas/Date"
+        updatedAt:
+          $ref: "#/components/schemas/Date"
+        childName:
+          type: object
+        age:
+          type: object
+        emotionalFocus:
+          type: object
+        customPrompt:
+          type: object
+        presetBlueprint:
+          type: object
+        preferences:
+          type: object
+      required:
+        - id
+        - userId
+        - childId
+        - status
+        - language
+        - readingLevel
+        - theme
+        - selGoal
+        - pageCount
+        - estimatedReadingTime
+        - createdAt
+        - updatedAt
+        - childName
+        - age
+        - emotionalFocus
+        - customPrompt
+        - presetBlueprint
+        - preferences
+    UpdateStoryStatusDto:
+      type: object
+      properties:
+        status:
+          type: string
+          enum:
+            - draft
+            - queued
+            - generating
+            - generated
+            - illustrating
+            - narrating
+            - completed
+            - failed
+      required:
+        - status
+    UserSubscription:
+      type: object
+      properties:
+        plan:
+          type: string
+        status:
+          type: string
+        features:
+          type: array
+          items:
+            type: string
+        limits:
+          type: object
+      required:
+        - plan
+        - status
+        - features
+        - limits
+    UserProfile:
+      type: object
+      properties:
+        id:
+          type: string
+        email:
+          type: string
+        displayName:
+          type: string
+        language:
+          type: string
+          enum:
+            - ar
+            - en
+            - de
+            - fr
+            - es
+            - it
+        createdAt:
+          $ref: "#/components/schemas/Date"
+        updatedAt:
+          $ref: "#/components/schemas/Date"
+      required:
+        - id
+        - email
+        - displayName
+        - language
+        - createdAt
+        - updatedAt
+    UpdateProfileDto:
+      type: object
+      properties:
+        displayName:
+          type: object
+        language:
+          type: object
+      required:
+        - displayName
+        - language
+    EmailOtpType:
+      type: object
+      properties:
+        charAt:
+          $ref: "#/components/schemas/charAt"
+        charCodeAt:
+          $ref: "#/components/schemas/charCodeAt"
+        concat:
+          $ref: "#/components/schemas/concat"
+        indexOf:
+          $ref: "#/components/schemas/indexOf"
+        lastIndexOf:
+          $ref: "#/components/schemas/lastIndexOf"
+        localeCompare:
+          $ref: "#/components/schemas/localeCompare"
+        match:
+          $ref: "#/components/schemas/match"
+        replace:
+          $ref: "#/components/schemas/replace"
+        search:
+          $ref: "#/components/schemas/search"
+        slice:
+          $ref: "#/components/schemas/slice"
+        split:
+          $ref: "#/components/schemas/split"
+        substring:
+          $ref: "#/components/schemas/substring"
+        toLowerCase:
+          $ref: "#/components/schemas/toLowerCase"
+        toLocaleLowerCase:
+          $ref: "#/components/schemas/toLocaleLowerCase"
+        toUpperCase:
+          $ref: "#/components/schemas/toUpperCase"
+        toLocaleUpperCase:
+          $ref: "#/components/schemas/toLocaleUpperCase"
+        trim:
+          $ref: "#/components/schemas/trim"
+        length:
+          type: number
+        substr:
+          $ref: "#/components/schemas/substr"
+        valueOf:
+          $ref: "#/components/schemas/valueOf"
+        codePointAt:
+          $ref: "#/components/schemas/codePointAt"
+        includes:
+          $ref: "#/components/schemas/includes"
+        endsWith:
+          $ref: "#/components/schemas/endsWith"
+        normalize:
+          $ref: "#/components/schemas/normalize"
+        repeat:
+          $ref: "#/components/schemas/repeat"
+        startsWith:
+          $ref: "#/components/schemas/startsWith"
+        anchor:
+          $ref: "#/components/schemas/anchor"
+        big:
+          $ref: "#/components/schemas/big"
+        blink:
+          $ref: "#/components/schemas/blink"
+        bold:
+          $ref: "#/components/schemas/bold"
+        fixed:
+          $ref: "#/components/schemas/fixed"
+        fontcolor:
+          $ref: "#/components/schemas/fontcolor"
+        fontsize:
+          $ref: "#/components/schemas/fontsize"
+        italics:
+          $ref: "#/components/schemas/italics"
+        link:
+          $ref: "#/components/schemas/link"
+        small:
+          $ref: "#/components/schemas/small"
+        strike:
+          $ref: "#/components/schemas/strike"
+        sub:
+          $ref: "#/components/schemas/sub"
+        sup:
+          $ref: "#/components/schemas/sup"
+        padStart:
+          $ref: "#/components/schemas/padStart"
+        padEnd:
+          $ref: "#/components/schemas/padEnd"
+        trimEnd:
+          $ref: "#/components/schemas/trimEnd"
+        trimStart:
+          $ref: "#/components/schemas/trimStart"
+        trimLeft:
+          $ref: "#/components/schemas/trimLeft"
+        trimRight:
+          $ref: "#/components/schemas/trimRight"
+        matchAll:
+          $ref: "#/components/schemas/matchAll"
+        replaceAll:
+          $ref: "#/components/schemas/replaceAll"
+        at:
+          $ref: "#/components/schemas/at"
+      required:
+        - toString
+        - charAt
+        - charCodeAt
+        - concat
+        - indexOf
+        - lastIndexOf
+        - localeCompare
+        - match
+        - replace
+        - search
+        - slice
+        - split
+        - substring
+        - toLowerCase
+        - toLocaleLowerCase
+        - toUpperCase
+        - toLocaleUpperCase
+        - trim
+        - length
+        - substr
+        - valueOf
+        - codePointAt
+        - includes
+        - endsWith
+        - normalize
+        - repeat
+        - startsWith
+        - anchor
+        - big
+        - blink
+        - bold
+        - fixed
+        - fontcolor
+        - fontsize
+        - italics
+        - link
+        - small
+        - strike
+        - sub
+        - sup
+        - padStart
+        - padEnd
+        - trimEnd
+        - trimStart
+        - trimLeft
+        - trimRight
+        - matchAll
+        - replaceAll
+        - at
+        - __@iterator@217
+    Date:
+      type: object
+      properties:
+        toLocaleString:
+          $ref: "#/components/schemas/toLocaleString"
+        toLocaleDateString:
+          $ref: "#/components/schemas/toLocaleDateString"
+        toLocaleTimeString:
+          $ref: "#/components/schemas/toLocaleTimeString"
+        valueOf:
+          $ref: "#/components/schemas/valueOf"
+        getTime:
+          $ref: "#/components/schemas/getTime"
+        getFullYear:
+          $ref: "#/components/schemas/getFullYear"
+        getUTCFullYear:
+          $ref: "#/components/schemas/getUTCFullYear"
+        getMonth:
+          $ref: "#/components/schemas/getMonth"
+        getUTCMonth:
+          $ref: "#/components/schemas/getUTCMonth"
+        getDate:
+          $ref: "#/components/schemas/getDate"
+        getUTCDate:
+          $ref: "#/components/schemas/getUTCDate"
+        getDay:
+          $ref: "#/components/schemas/getDay"
+        getUTCDay:
+          $ref: "#/components/schemas/getUTCDay"
+        getHours:
+          $ref: "#/components/schemas/getHours"
+        getUTCHours:
+          $ref: "#/components/schemas/getUTCHours"
+        getMinutes:
+          $ref: "#/components/schemas/getMinutes"
+        getUTCMinutes:
+          $ref: "#/components/schemas/getUTCMinutes"
+        getSeconds:
+          $ref: "#/components/schemas/getSeconds"
+        getUTCSeconds:
+          $ref: "#/components/schemas/getUTCSeconds"
+        getMilliseconds:
+          $ref: "#/components/schemas/getMilliseconds"
+        getUTCMilliseconds:
+          $ref: "#/components/schemas/getUTCMilliseconds"
+        getTimezoneOffset:
+          $ref: "#/components/schemas/getTimezoneOffset"
+        setTime:
+          $ref: "#/components/schemas/setTime"
+        setMilliseconds:
+          $ref: "#/components/schemas/setMilliseconds"
+        setUTCMilliseconds:
+          $ref: "#/components/schemas/setUTCMilliseconds"
+        setSeconds:
+          $ref: "#/components/schemas/setSeconds"
+        setUTCSeconds:
+          $ref: "#/components/schemas/setUTCSeconds"
+        setMinutes:
+          $ref: "#/components/schemas/setMinutes"
+        setUTCMinutes:
+          $ref: "#/components/schemas/setUTCMinutes"
+        setHours:
+          $ref: "#/components/schemas/setHours"
+        setUTCHours:
+          $ref: "#/components/schemas/setUTCHours"
+        setDate:
+          $ref: "#/components/schemas/setDate"
+        setUTCDate:
+          $ref: "#/components/schemas/setUTCDate"
+        setMonth:
+          $ref: "#/components/schemas/setMonth"
+        setUTCMonth:
+          $ref: "#/components/schemas/setUTCMonth"
+        setFullYear:
+          $ref: "#/components/schemas/setFullYear"
+        setUTCFullYear:
+          $ref: "#/components/schemas/setUTCFullYear"
+        toUTCString:
+          $ref: "#/components/schemas/toUTCString"
+        toISOString:
+          $ref: "#/components/schemas/toISOString"
+        getVarDate:
+          type: object
+      required:
+        - toString
+        - toDateString
+        - toTimeString
+        - toLocaleString
+        - toLocaleDateString
+        - toLocaleTimeString
+        - valueOf
+        - getTime
+        - getFullYear
+        - getUTCFullYear
+        - getMonth
+        - getUTCMonth
+        - getDate
+        - getUTCDate
+        - getDay
+        - getUTCDay
+        - getHours
+        - getUTCHours
+        - getMinutes
+        - getUTCMinutes
+        - getSeconds
+        - getUTCSeconds
+        - getMilliseconds
+        - getUTCMilliseconds
+        - getTimezoneOffset
+        - setTime
+        - setMilliseconds
+        - setUTCMilliseconds
+        - setSeconds
+        - setUTCSeconds
+        - setMinutes
+        - setUTCMinutes
+        - setHours
+        - setUTCHours
+        - setDate
+        - setUTCDate
+        - setMonth
+        - setUTCMonth
+        - setFullYear
+        - setUTCFullYear
+        - toUTCString
+        - toISOString
+        - toJSON
+        - getVarDate
+        - __@toPrimitive@530
+    MediaType:
+      type: object
+      properties:
+        charAt:
+          $ref: "#/components/schemas/charAt"
+        charCodeAt:
+          $ref: "#/components/schemas/charCodeAt"
+        concat:
+          $ref: "#/components/schemas/concat"
+        indexOf:
+          $ref: "#/components/schemas/indexOf"
+        lastIndexOf:
+          $ref: "#/components/schemas/lastIndexOf"
+        localeCompare:
+          $ref: "#/components/schemas/localeCompare"
+        match:
+          $ref: "#/components/schemas/match"
+        replace:
+          $ref: "#/components/schemas/replace"
+        search:
+          $ref: "#/components/schemas/search"
+        slice:
+          $ref: "#/components/schemas/slice"
+        split:
+          $ref: "#/components/schemas/split"
+        substring:
+          $ref: "#/components/schemas/substring"
+        toLowerCase:
+          $ref: "#/components/schemas/toLowerCase"
+        toLocaleLowerCase:
+          $ref: "#/components/schemas/toLocaleLowerCase"
+        toUpperCase:
+          $ref: "#/components/schemas/toUpperCase"
+        toLocaleUpperCase:
+          $ref: "#/components/schemas/toLocaleUpperCase"
+        trim:
+          $ref: "#/components/schemas/trim"
+        length:
+          type: number
+        substr:
+          $ref: "#/components/schemas/substr"
+        valueOf:
+          $ref: "#/components/schemas/valueOf"
+        codePointAt:
+          $ref: "#/components/schemas/codePointAt"
+        includes:
+          $ref: "#/components/schemas/includes"
+        endsWith:
+          $ref: "#/components/schemas/endsWith"
+        normalize:
+          $ref: "#/components/schemas/normalize"
+        repeat:
+          $ref: "#/components/schemas/repeat"
+        startsWith:
+          $ref: "#/components/schemas/startsWith"
+        anchor:
+          $ref: "#/components/schemas/anchor"
+        big:
+          $ref: "#/components/schemas/big"
+        blink:
+          $ref: "#/components/schemas/blink"
+        bold:
+          $ref: "#/components/schemas/bold"
+        fixed:
+          $ref: "#/components/schemas/fixed"
+        fontcolor:
+          $ref: "#/components/schemas/fontcolor"
+        fontsize:
+          $ref: "#/components/schemas/fontsize"
+        italics:
+          $ref: "#/components/schemas/italics"
+        link:
+          $ref: "#/components/schemas/link"
+        small:
+          $ref: "#/components/schemas/small"
+        strike:
+          $ref: "#/components/schemas/strike"
+        sub:
+          $ref: "#/components/schemas/sub"
+        sup:
+          $ref: "#/components/schemas/sup"
+        padStart:
+          $ref: "#/components/schemas/padStart"
+        padEnd:
+          $ref: "#/components/schemas/padEnd"
+        trimEnd:
+          $ref: "#/components/schemas/trimEnd"
+        trimStart:
+          $ref: "#/components/schemas/trimStart"
+        trimLeft:
+          $ref: "#/components/schemas/trimLeft"
+        trimRight:
+          $ref: "#/components/schemas/trimRight"
+        matchAll:
+          $ref: "#/components/schemas/matchAll"
+        replaceAll:
+          $ref: "#/components/schemas/replaceAll"
+        at:
+          $ref: "#/components/schemas/at"
+      required:
+        - toString
+        - charAt
+        - charCodeAt
+        - concat
+        - indexOf
+        - lastIndexOf
+        - localeCompare
+        - match
+        - replace
+        - search
+        - slice
+        - split
+        - substring
+        - toLowerCase
+        - toLocaleLowerCase
+        - toUpperCase
+        - toLocaleUpperCase
+        - trim
+        - length
+        - substr
+        - valueOf
+        - codePointAt
+        - includes
+        - endsWith
+        - normalize
+        - repeat
+        - startsWith
+        - anchor
+        - big
+        - blink
+        - bold
+        - fixed
+        - fontcolor
+        - fontsize
+        - italics
+        - link
+        - small
+        - strike
+        - sub
+        - sup
+        - padStart
+        - padEnd
+        - trimEnd
+        - trimStart
+        - trimLeft
+        - trimRight
+        - matchAll
+        - replaceAll
+        - at
+        - __@iterator@217
+    CharacterAppearance:
+      type: object
+      properties:
+        hair:
+          type: object
+        eyes:
+          type: object
+        face:
+          type: object
+        skin:
+          type: object
+        body:
+          type: object
+      required:
+        - hair
+        - eyes
+        - face
+        - skin
+        - body
+    VisualTraits:
+      type: object
+      properties:
+        style:
+          type: object
+        proportions:
+          type: object
+        features:
+          type: object
+      required:
+        - style
+        - proportions
+        - features
+    TrialStoryPageDto:
+      type: object
+      properties:
+        index:
+          type: number
+        text:
+          type: string
+        emotionTag:
+          type: string
+        illustrationPrompt:
+          type: string
+        imageUrl:
+          type: object
+      required:
+        - index
+        - text
+        - emotionTag
+        - illustrationPrompt
+        - imageUrl
+    charAt:
+      type: object
+      properties: {}
+    charCodeAt:
+      type: object
+      properties: {}
+    concat:
+      type: object
+      properties: {}
+    indexOf:
+      type: object
+      properties: {}
+    lastIndexOf:
+      type: object
+      properties: {}
+    localeCompare:
+      type: object
+      properties: {}
+    match:
+      type: object
+      properties: {}
+    replace:
+      type: object
+      properties: {}
+    search:
+      type: object
+      properties: {}
+    slice:
+      type: object
+      properties: {}
+    split:
+      type: object
+      properties: {}
+    substring:
+      type: object
+      properties: {}
+    toLowerCase:
+      type: object
+      properties: {}
+    toLocaleLowerCase:
+      type: object
+      properties: {}
+    toUpperCase:
+      type: object
+      properties: {}
+    toLocaleUpperCase:
+      type: object
+      properties: {}
+    trim:
+      type: object
+      properties: {}
+    substr:
+      type: object
+      properties: {}
+    valueOf:
+      type: object
+      properties: {}
+    codePointAt:
+      type: object
+      properties: {}
+    includes:
+      type: object
+      properties: {}
+    endsWith:
+      type: object
+      properties: {}
+    normalize:
+      type: object
+      properties: {}
+    repeat:
+      type: object
+      properties: {}
+    startsWith:
+      type: object
+      properties: {}
+    anchor:
+      type: object
+      properties: {}
+    big:
+      type: object
+      properties: {}
+    blink:
+      type: object
+      properties: {}
+    bold:
+      type: object
+      properties: {}
+    fixed:
+      type: object
+      properties: {}
+    fontcolor:
+      type: object
+      properties: {}
+    fontsize:
+      type: object
+      properties: {}
+    italics:
+      type: object
+      properties: {}
+    link:
+      type: object
+      properties: {}
+    small:
+      type: object
+      properties: {}
+    strike:
+      type: object
+      properties: {}
+    sub:
+      type: object
+      properties: {}
+    sup:
+      type: object
+      properties: {}
+    padStart:
+      type: object
+      properties: {}
+    padEnd:
+      type: object
+      properties: {}
+    trimEnd:
+      type: object
+      properties: {}
+    trimStart:
+      type: object
+      properties: {}
+    trimLeft:
+      type: object
+      properties: {}
+    trimRight:
+      type: object
+      properties: {}
+    matchAll:
+      type: object
+      properties: {}
+    replaceAll:
+      type: object
+      properties: {}
+    at:
+      type: object
+      properties: {}
+    toLocaleString:
+      type: object
+      properties: {}
+    toLocaleDateString:
+      type: object
+      properties: {}
+    toLocaleTimeString:
+      type: object
+      properties: {}
+    getTime:
+      type: object
+      properties: {}
+    getFullYear:
+      type: object
+      properties: {}
+    getUTCFullYear:
+      type: object
+      properties: {}
+    getMonth:
+      type: object
+      properties: {}
+    getUTCMonth:
+      type: object
+      properties: {}
+    getDate:
+      type: object
+      properties: {}
+    getUTCDate:
+      type: object
+      properties: {}
+    getDay:
+      type: object
+      properties: {}
+    getUTCDay:
+      type: object
+      properties: {}
+    getHours:
+      type: object
+      properties: {}
+    getUTCHours:
+      type: object
+      properties: {}
+    getMinutes:
+      type: object
+      properties: {}
+    getUTCMinutes:
+      type: object
+      properties: {}
+    getSeconds:
+      type: object
+      properties: {}
+    getUTCSeconds:
+      type: object
+      properties: {}
+    getMilliseconds:
+      type: object
+      properties: {}
+    getUTCMilliseconds:
+      type: object
+      properties: {}
+    getTimezoneOffset:
+      type: object
+      properties: {}
+    setTime:
+      type: object
+      properties: {}
+    setMilliseconds:
+      type: object
+      properties: {}
+    setUTCMilliseconds:
+      type: object
+      properties: {}
+    setSeconds:
+      type: object
+      properties: {}
+    setUTCSeconds:
+      type: object
+      properties: {}
+    setMinutes:
+      type: object
+      properties: {}
+    setUTCMinutes:
+      type: object
+      properties: {}
+    setHours:
+      type: object
+      properties: {}
+    setUTCHours:
+      type: object
+      properties: {}
+    setDate:
+      type: object
+      properties: {}
+    setUTCDate:
+      type: object
+      properties: {}
+    setMonth:
+      type: object
+      properties: {}
+    setUTCMonth:
+      type: object
+      properties: {}
+    setFullYear:
+      type: object
+      properties: {}
+    setUTCFullYear:
+      type: object
+      properties: {}
+    toUTCString:
+      type: object
+      properties: {}
+    toISOString:
+      type: object
+      properties: {}
 security:
-- bearerAuth: []
+  - bearerAuth: []
 paths:
-  /api/v2:
+  /:
     get:
-      summary: GET /api/v2
+      summary: getApiInfo operation
       responses:
-        '200':
+        "200":
           description: Success
-        '400':
-          description: Bad Request
-        '401':
-          description: Unauthorized
-        '500':
-          description: Internal Server Error
+          content:
+            application/json:
+              schema:
+                type: object
       security: []
-  /api/v2/users/me/usage:
-    get:
-      summary: GET /api/v2/users/me/usage
+  /auth/login:
+    post:
+      summary: login operation
       responses:
-        '200':
+        "201":
           description: Success
-        '400':
-          description: Bad Request
-        '401':
-          description: Unauthorized
-        '500':
-          description: Internal Server Error
-  /api/v2/users/me:
-    get:
-      summary: GET /api/v2/users/me
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/__object"
+      security: []
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/LoginDto"
+  /auth/register:
+    post:
+      summary: register operation
       responses:
-        '200':
+        "201":
           description: Success
-        '400':
-          description: Bad Request
-        '401':
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/__object"
+      security: []
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/RegisterDto"
+  /auth/verify-email:
+    post:
+      summary: verifyEmail operation
+      responses:
+        "201":
+          description: Success
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/__object"
+      security: []
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/VerifyEmailDto"
+  /auth/resend-confirmation:
+    post:
+      summary: resendConfirmation operation
+      responses:
+        "201":
+          description: Success
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/__object"
+      security: []
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/ResendConfirmationDto"
+  /auth/logout:
+    post:
+      summary: logout operation
+      responses:
+        "201":
+          description: Success
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/__object"
+        "401":
           description: Unauthorized
-        '500':
-          description: Internal Server Error
+  /auth/me:
+    get:
+      summary: getMe operation
+      responses:
+        "200":
+          description: Success
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/__object"
+        "401":
+          description: Unauthorized
+  /health:
+    get:
+      summary: getHealth operation
+      responses:
+        "200":
+          description: Success
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/HealthResponse"
+      security: []
+  /health/live:
+    get:
+      summary: getLive operation
+      responses:
+        "200":
+          description: Success
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/HealthResponse"
+      security: []
+  /health/ready:
+    get:
+      summary: getReady operation
+      responses:
+        "200":
+          description: Success
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ReadyResponse"
+      security: []
+  /health/version:
+    get:
+      summary: getVersion operation
+      responses:
+        "200":
+          description: Success
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/VersionResponse"
+      security: []
+  /admin/dashboard/overview:
+    get:
+      summary: getDashboardOverview operation
+      responses:
+        "200":
+          description: Success
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/__object"
+        "401":
+          description: Unauthorized
+        "403":
+          description: Forbidden
+      description: "Requires Roles: Role.ADMIN"
+  /admin/users:
+    get:
+      summary: getUsersAnalytics operation
+      responses:
+        "200":
+          description: Success
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/__object"
+        "401":
+          description: Unauthorized
+        "403":
+          description: Forbidden
+      description: "Requires Roles: Role.ADMIN"
+  /admin/subscriptions:
+    get:
+      summary: getSubscriptionsAnalytics operation
+      responses:
+        "200":
+          description: Success
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/__object"
+        "401":
+          description: Unauthorized
+        "403":
+          description: Forbidden
+      description: "Requires Roles: Role.ADMIN"
+  /admin/usage:
+    get:
+      summary: getAiUsageAnalytics operation
+      responses:
+        "200":
+          description: Success
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/__object"
+        "401":
+          description: Unauthorized
+        "403":
+          description: Forbidden
+      description: "Requires Roles: Role.ADMIN"
+  /admin/commerce/customers/{id}/subscription/activate:
+    post:
+      summary: activateSubscription operation
+      responses:
+        "201":
+          description: Success
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/__object"
+        "401":
+          description: Unauthorized
+        "403":
+          description: Forbidden
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: string
+      description: "Requires Roles: Role.ADMIN"
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/AdminActivateSubscriptionDto"
+  /billing/config:
+    get:
+      summary: getConfig operation
+      responses:
+        "200":
+          description: Success
+          content:
+            application/json:
+              schema:
+                type: object
+      security: []
+  /billing/checkout:
+    post:
+      summary: createCheckout operation
+      responses:
+        "201":
+          description: Success
+          content:
+            application/json:
+              schema:
+                type: object
+        "401":
+          description: Unauthorized
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/CheckoutDto"
+  /billing/webhook/{provider}:
+    post:
+      summary: handleWebhook operation
+      responses:
+        "201":
+          description: Success
+          content:
+            application/json:
+              schema:
+                type: object
+      parameters:
+        - name: provider
+          in: path
+          required: true
+          schema:
+            type: string
+      security: []
+      requestBody:
+        content:
+          application/json:
+            schema:
+              type: object
+  /users/me/children:
+    get:
+      summary: getChildren operation
+      responses:
+        "200":
+          description: Success
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/ChildProfile"
+        "401":
+          description: Unauthorized
+    post:
+      summary: createChild operation
+      responses:
+        "201":
+          description: Success
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ChildProfile"
+        "401":
+          description: Unauthorized
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/CreateChildProfileDto"
+  /users/me/children/{id}:
+    get:
+      summary: getChild operation
+      responses:
+        "200":
+          description: Success
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ChildProfile"
+        "401":
+          description: Unauthorized
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: string
     patch:
-      summary: PATCH /api/v2/users/me
+      summary: updateChild operation
       responses:
-        '200':
+        "200":
           description: Success
-        '400':
-          description: Bad Request
-        '401':
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ChildProfile"
+        "401":
           description: Unauthorized
-        '500':
-          description: Internal Server Error
-  /api/v2/subscriptions/plans:
-    get:
-      summary: GET /api/v2/subscriptions/plans
-      responses:
-        '200':
-          description: Success
-        '400':
-          description: Bad Request
-        '401':
-          description: Unauthorized
-        '500':
-          description: Internal Server Error
-      security: []
-  /api/v2/subscriptions/compare:
-    get:
-      summary: GET /api/v2/subscriptions/compare
-      responses:
-        '200':
-          description: Success
-        '400':
-          description: Bad Request
-        '401':
-          description: Unauthorized
-        '500':
-          description: Internal Server Error
-      security: []
-  /api/v2/users/me/subscription:
-    get:
-      summary: GET /api/v2/users/me/subscription
-      responses:
-        '200':
-          description: Success
-        '400':
-          description: Bad Request
-        '401':
-          description: Unauthorized
-        '500':
-          description: Internal Server Error
-  /api/v2/users/me/features:
-    get:
-      summary: GET /api/v2/users/me/features
-      responses:
-        '200':
-          description: Success
-        '400':
-          description: Bad Request
-        '401':
-          description: Unauthorized
-        '500':
-          description: Internal Server Error
-  /api/v2/stories/trial:
-    post:
-      summary: POST /api/v2/stories/trial
-      responses:
-        '400':
-          description: Bad Request
-        '401':
-          description: Unauthorized
-        '500':
-          description: Internal Server Error
-        '201':
-          description: Created
-      security: []
-  /api/v2/stories:
-    post:
-      summary: POST /api/v2/stories
-      responses:
-        '400':
-          description: Bad Request
-        '401':
-          description: Unauthorized
-        '500':
-          description: Internal Server Error
-        '201':
-          description: Created
-      security: []
-    get:
-      summary: GET /api/v2/stories
-      responses:
-        '200':
-          description: Success
-        '400':
-          description: Bad Request
-        '401':
-          description: Unauthorized
-        '500':
-          description: Internal Server Error
-      security: []
-  /api/v2/stories/child/{childId}:
-    get:
-      summary: GET /api/v2/stories/child/{childId}
-      responses:
-        '200':
-          description: Success
-        '400':
-          description: Bad Request
-        '401':
-          description: Unauthorized
-        '500':
-          description: Internal Server Error
       parameters:
-      - name: childId
-        in: path
-        required: true
-        schema:
-          type: string
-  /api/v2/stories/{id}:
-    get:
-      summary: GET /api/v2/stories/{id}
-      responses:
-        '200':
-          description: Success
-        '400':
-          description: Bad Request
-        '401':
-          description: Unauthorized
-        '500':
-          description: Internal Server Error
-      parameters:
-      - name: id
-        in: path
-        required: true
-        schema:
-          type: string
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: string
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/UpdateChildProfileDto"
     delete:
-      summary: DELETE /api/v2/stories/{id}
+      summary: deleteChild operation
       responses:
-        '200':
+        "200":
           description: Success
-        '400':
-          description: Bad Request
-        '401':
+          content:
+            application/json:
+              schema:
+                type: object
+        "401":
           description: Unauthorized
-        '500':
-          description: Internal Server Error
       parameters:
-      - name: id
-        in: path
-        required: true
-        schema:
-          type: string
-  /api/v2/stories/{id}/status:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: string
+  /users/me/credits:
+    get:
+      summary: getCredits operation
+      responses:
+        "200":
+          description: Success
+          content:
+            application/json:
+              schema:
+                type: object
+        "401":
+          description: Unauthorized
+  /me:
+    get:
+      summary: getMe operation
+      responses:
+        "200":
+          description: Success
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/MeResponse"
+        "401":
+          description: Unauthorized
+  /media/stories/{storyId}/audio:
+    post:
+      summary: generateNarration operation
+      responses:
+        "201":
+          description: Success
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/__object"
+        "401":
+          description: Unauthorized
+      parameters:
+        - name: storyId
+          in: path
+          required: true
+          schema:
+            type: string
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/GenerateNarrationDto"
+    get:
+      summary: getNarration operation
+      responses:
+        "200":
+          description: Success
+          content:
+            application/json:
+              schema:
+                type: object
+        "401":
+          description: Unauthorized
+      parameters:
+        - name: storyId
+          in: path
+          required: true
+          schema:
+            type: string
+    delete:
+      summary: deleteNarration operation
+      responses:
+        "200":
+          description: Success
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/__object"
+        "401":
+          description: Unauthorized
+      parameters:
+        - name: storyId
+          in: path
+          required: true
+          schema:
+            type: string
+  /media/stories/{storyId}/audio/retry:
+    post:
+      summary: retryNarration operation
+      responses:
+        "201":
+          description: Success
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/__object"
+        "401":
+          description: Unauthorized
+      parameters:
+        - name: storyId
+          in: path
+          required: true
+          schema:
+            type: string
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/GenerateNarrationDto"
+  /media/tts:
+    post:
+      summary: synthesizeTts operation
+      responses:
+        "201":
+          description: Success
+          content:
+            application/json:
+              schema:
+                type: object
+        "401":
+          description: Unauthorized
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/SynthesizeTtsDto"
+  /media/stories/{id}/media:
+    post:
+      summary: createMedia operation
+      responses:
+        "201":
+          description: Success
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/__object"
+        "401":
+          description: Unauthorized
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: string
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/CreateMediaDto"
+    get:
+      summary: getMediaForStory operation
+      responses:
+        "200":
+          description: Success
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  type: object
+        "401":
+          description: Unauthorized
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: string
+  /media/stories/{id}/illustrations:
+    post:
+      summary: createIllustrationJob operation
+      responses:
+        "201":
+          description: Success
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/__object"
+        "401":
+          description: Unauthorized
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: string
+    get:
+      summary: getIllustrationsForStory operation
+      responses:
+        "200":
+          description: Success
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/__object"
+        "401":
+          description: Unauthorized
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: string
+  /media/stories/{id}/illustrations/retry:
+    post:
+      summary: retryIllustrationJob operation
+      responses:
+        "201":
+          description: Success
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/__object"
+        "401":
+          description: Unauthorized
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: string
+  /media/stories/{id}/illustrations/{pageNumber}/regenerate:
+    post:
+      summary: regeneratePageIllustration operation
+      responses:
+        "201":
+          description: Success
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/__object"
+        "401":
+          description: Unauthorized
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: string
+        - name: pageNumber
+          in: path
+          required: true
+          schema:
+            type: string
+  /media/media/{id}/status:
+    get:
+      summary: getMediaStatus operation
+      responses:
+        "200":
+          description: Success
+          content:
+            application/json:
+              schema:
+                type: object
+        "401":
+          description: Unauthorized
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: string
+  /media/stories/{id}/characters:
+    post:
+      summary: createCharacterBible operation
+      responses:
+        "201":
+          description: Success
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/CharacterBible"
+        "401":
+          description: Unauthorized
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: string
+      requestBody:
+        content:
+          application/json:
+            schema:
+              type: object
+    get:
+      summary: getCharactersForStory operation
+      responses:
+        "200":
+          description: Success
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/CharacterBible"
+        "401":
+          description: Unauthorized
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: string
+  /media/characters/{id}:
+    get:
+      summary: getCharacter operation
+      responses:
+        "200":
+          description: Success
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/__object"
+        "401":
+          description: Unauthorized
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: string
+  /media/stories/{id}/export/pdf:
+    get:
+      summary: getExportIllustratedStory operation
+      responses:
+        "200":
+          description: Success
+          content:
+            application/json:
+              schema:
+                type: object
+        "401":
+          description: Unauthorized
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: string
+    post:
+      summary: postExportIllustratedStory operation
+      responses:
+        "201":
+          description: Success
+          content:
+            application/json:
+              schema:
+                type: object
+        "401":
+          description: Unauthorized
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: string
+  /media/stories/{id}/export/txt:
+    get:
+      summary: getExportStoryTxt operation
+      responses:
+        "200":
+          description: Success
+          content:
+            application/json:
+              schema:
+                type: object
+        "401":
+          description: Unauthorized
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: string
+    post:
+      summary: postExportStoryTxt operation
+      responses:
+        "201":
+          description: Success
+          content:
+            application/json:
+              schema:
+                type: object
+        "401":
+          description: Unauthorized
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: string
+  /media/stories/{id}/export/audio:
+    get:
+      summary: getExportStoryAudio operation
+      responses:
+        "200":
+          description: Success
+          content:
+            application/json:
+              schema:
+                type: object
+        "401":
+          description: Unauthorized
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: string
+    post:
+      summary: postExportStoryAudio operation
+      responses:
+        "201":
+          description: Success
+          content:
+            application/json:
+              schema:
+                type: object
+        "401":
+          description: Unauthorized
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: string
+  /media/stories/{id}/export/zip:
+    get:
+      summary: getExportStoryZip operation
+      responses:
+        "200":
+          description: Success
+          content:
+            application/json:
+              schema:
+                type: object
+        "401":
+          description: Unauthorized
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: string
+    post:
+      summary: postExportStoryZip operation
+      responses:
+        "201":
+          description: Success
+          content:
+            application/json:
+              schema:
+                type: object
+        "401":
+          description: Unauthorized
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: string
+  /metrics:
+    get:
+      summary: getMetrics operation
+      responses:
+        "200":
+          description: Success
+          content:
+            application/json:
+              schema:
+                type: string
+      security: []
+  /stories/trial:
+    post:
+      summary: createTrialStory operation
+      responses:
+        "201":
+          description: Success
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/TrialStoryResponseDto"
+      security: []
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/CreateTrialStoryDto"
+  /stories:
+    post:
+      summary: createStory operation
+      responses:
+        "201":
+          description: Success
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/StoryResponseDto"
+        "401":
+          description: Unauthorized
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/CreateStoryRequestDto"
+    get:
+      summary: getUserStories operation
+      responses:
+        "200":
+          description: Success
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/StoryMetadata"
+        "401":
+          description: Unauthorized
+  /stories/child/{childId}:
+    get:
+      summary: getStoriesByChild operation
+      responses:
+        "200":
+          description: Success
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/StoryMetadata"
+        "401":
+          description: Unauthorized
+      parameters:
+        - name: childId
+          in: path
+          required: true
+          schema:
+            type: string
+  /stories/{id}:
+    get:
+      summary: getStoryById operation
+      responses:
+        "200":
+          description: Success
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/StoryResponseDto"
+        "401":
+          description: Unauthorized
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: string
+    delete:
+      summary: deleteStory operation
+      responses:
+        "200":
+          description: Success
+          content:
+            application/json:
+              schema:
+                type: boolean
+        "401":
+          description: Unauthorized
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: string
+  /stories/{id}/status:
     patch:
-      summary: PATCH /api/v2/stories/{id}/status
+      summary: updateStoryStatus operation
       responses:
-        '200':
+        "200":
           description: Success
-        '400':
-          description: Bad Request
-        '401':
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/StoryMetadata"
+        "401":
           description: Unauthorized
-        '500':
-          description: Internal Server Error
       parameters:
-      - name: id
-        in: path
-        required: true
-        schema:
-          type: string
-  /api/v2/stories/{id}/retry:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: string
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/UpdateStoryStatusDto"
+  /stories/{id}/retry:
     post:
-      summary: POST /api/v2/stories/{id}/retry
+      summary: retryStory operation
       responses:
-        '400':
-          description: Bad Request
-        '401':
+        "201":
+          description: Success
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/StoryResponseDto"
+        "401":
           description: Unauthorized
-        '500':
-          description: Internal Server Error
-        '201':
-          description: Created
       parameters:
-      - name: id
-        in: path
-        required: true
-        schema:
-          type: string
-  /api/v2/stories/plan:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: string
+  /stories/plan:
     post:
-      summary: POST /api/v2/stories/plan
+      summary: planStory operation
       responses:
-        '400':
-          description: Bad Request
-        '401':
+        "201":
+          description: Success
+          content:
+            application/json:
+              schema:
+                type: object
+        "401":
           description: Unauthorized
-        '500':
-          description: Internal Server Error
-        '201':
-          description: Created
-  /api/v2/stories/{id}/export/pdf:
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/CreateStoryRequestDto"
+  /stories/{id}/export/pdf:
     get:
-      summary: GET /api/v2/stories/{id}/export/pdf
+      summary: getExportPdf operation
       responses:
-        '200':
+        "200":
           description: Success
-        '400':
-          description: Bad Request
-        '401':
+          content:
+            application/json:
+              schema:
+                type: object
+        "401":
           description: Unauthorized
-        '500':
-          description: Internal Server Error
       parameters:
-      - name: id
-        in: path
-        required: true
-        schema:
-          type: string
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: string
     post:
-      summary: POST /api/v2/stories/{id}/export/pdf
+      summary: postExportPdf operation
       responses:
-        '400':
-          description: Bad Request
-        '401':
-          description: Unauthorized
-        '500':
-          description: Internal Server Error
-        '201':
-          description: Created
-      parameters:
-      - name: id
-        in: path
-        required: true
-        schema:
-          type: string
-  /api/v2/stories/{id}/export/txt:
-    get:
-      summary: GET /api/v2/stories/{id}/export/txt
-      responses:
-        '200':
+        "201":
           description: Success
-        '400':
-          description: Bad Request
-        '401':
+          content:
+            application/json:
+              schema:
+                type: object
+        "401":
           description: Unauthorized
-        '500':
-          description: Internal Server Error
       parameters:
-      - name: id
-        in: path
-        required: true
-        schema:
-          type: string
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: string
+  /stories/{id}/export/txt:
+    get:
+      summary: getExportTxt operation
+      responses:
+        "200":
+          description: Success
+          content:
+            application/json:
+              schema:
+                type: object
+        "401":
+          description: Unauthorized
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: string
     post:
-      summary: POST /api/v2/stories/{id}/export/txt
+      summary: postExportTxt operation
       responses:
-        '400':
-          description: Bad Request
-        '401':
-          description: Unauthorized
-        '500':
-          description: Internal Server Error
-        '201':
-          description: Created
-      parameters:
-      - name: id
-        in: path
-        required: true
-        schema:
-          type: string
-  /api/v2/stories/{id}/export/audio:
-    get:
-      summary: GET /api/v2/stories/{id}/export/audio
-      responses:
-        '200':
+        "201":
           description: Success
-        '400':
-          description: Bad Request
-        '401':
+          content:
+            application/json:
+              schema:
+                type: object
+        "401":
           description: Unauthorized
-        '500':
-          description: Internal Server Error
       parameters:
-      - name: id
-        in: path
-        required: true
-        schema:
-          type: string
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: string
+  /stories/{id}/export/audio:
+    get:
+      summary: getExportAudio operation
+      responses:
+        "200":
+          description: Success
+          content:
+            application/json:
+              schema:
+                type: object
+        "401":
+          description: Unauthorized
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: string
     post:
-      summary: POST /api/v2/stories/{id}/export/audio
+      summary: postExportAudio operation
       responses:
-        '400':
-          description: Bad Request
-        '401':
-          description: Unauthorized
-        '500':
-          description: Internal Server Error
-        '201':
-          description: Created
-      parameters:
-      - name: id
-        in: path
-        required: true
-        schema:
-          type: string
-  /api/v2/stories/{id}/export/zip:
-    get:
-      summary: GET /api/v2/stories/{id}/export/zip
-      responses:
-        '200':
+        "201":
           description: Success
-        '400':
-          description: Bad Request
-        '401':
+          content:
+            application/json:
+              schema:
+                type: object
+        "401":
           description: Unauthorized
-        '500':
-          description: Internal Server Error
       parameters:
-      - name: id
-        in: path
-        required: true
-        schema:
-          type: string
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: string
+  /stories/{id}/export/zip:
+    get:
+      summary: getExportZip operation
+      responses:
+        "200":
+          description: Success
+          content:
+            application/json:
+              schema:
+                type: object
+        "401":
+          description: Unauthorized
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: string
     post:
-      summary: POST /api/v2/stories/{id}/export/zip
+      summary: postExportZip operation
       responses:
-        '400':
-          description: Bad Request
-        '401':
-          description: Unauthorized
-        '500':
-          description: Internal Server Error
-        '201':
-          description: Created
-      parameters:
-      - name: id
-        in: path
-        required: true
-        schema:
-          type: string
-  /api/v2/metrics:
-    get:
-      summary: GET /api/v2/metrics
-      responses:
-        '200':
+        "201":
           description: Success
-        '400':
-          description: Bad Request
-        '401':
+          content:
+            application/json:
+              schema:
+                type: object
+        "401":
           description: Unauthorized
-        '500':
-          description: Internal Server Error
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: string
+  /subscriptions/plans:
+    get:
+      summary: getPlans operation
+      responses:
+        "200":
+          description: Success
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  type: object
       security: []
-  /api/v2/media/stories/{storyId}/audio:
-    post:
-      summary: POST /api/v2/media/stories/{storyId}/audio
-      responses:
-        '400':
-          description: Bad Request
-        '401':
-          description: Unauthorized
-        '500':
-          description: Internal Server Error
-        '201':
-          description: Created
-      parameters:
-      - name: storyId
-        in: path
-        required: true
-        schema:
-          type: string
+  /subscriptions/compare:
     get:
-      summary: GET /api/v2/media/stories/{storyId}/audio
+      summary: comparePlans operation
       responses:
-        '200':
+        "200":
           description: Success
-        '400':
-          description: Bad Request
-        '401':
-          description: Unauthorized
-        '500':
-          description: Internal Server Error
-      parameters:
-      - name: storyId
-        in: path
-        required: true
-        schema:
-          type: string
-    delete:
-      summary: DELETE /api/v2/media/stories/{storyId}/audio
-      responses:
-        '200':
-          description: Success
-        '400':
-          description: Bad Request
-        '401':
-          description: Unauthorized
-        '500':
-          description: Internal Server Error
-      parameters:
-      - name: storyId
-        in: path
-        required: true
-        schema:
-          type: string
-  /api/v2/media/stories/{storyId}/audio/retry:
-    post:
-      summary: POST /api/v2/media/stories/{storyId}/audio/retry
-      responses:
-        '400':
-          description: Bad Request
-        '401':
-          description: Unauthorized
-        '500':
-          description: Internal Server Error
-        '201':
-          description: Created
-      parameters:
-      - name: storyId
-        in: path
-        required: true
-        schema:
-          type: string
-  /api/v2/media/tts:
-    post:
-      summary: POST /api/v2/media/tts
-      responses:
-        '400':
-          description: Bad Request
-        '401':
-          description: Unauthorized
-        '500':
-          description: Internal Server Error
-        '201':
-          description: Created
-  /api/v2/me:
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  type: object
+      security: []
+  /users/me/subscription:
     get:
-      summary: GET /api/v2/me
+      summary: getSubscription operation
       responses:
-        '200':
+        "200":
           description: Success
-        '400':
-          description: Bad Request
-        '401':
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/UserSubscription"
+        "401":
           description: Unauthorized
-        '500':
-          description: Internal Server Error
-  /api/v2/users/me/children:
+  /users/me/features:
     get:
-      summary: GET /api/v2/users/me/children
+      summary: getFeatures operation
       responses:
-        '200':
+        "200":
           description: Success
-        '400':
-          description: Bad Request
-        '401':
+          content:
+            application/json:
+              schema:
+                type: object
+        "401":
           description: Unauthorized
-        '500':
-          description: Internal Server Error
-    post:
-      summary: POST /api/v2/users/me/children
-      responses:
-        '400':
-          description: Bad Request
-        '401':
-          description: Unauthorized
-        '500':
-          description: Internal Server Error
-        '201':
-          description: Created
-  /api/v2/users/me/children/{id}:
+  /users/me/usage:
     get:
-      summary: GET /api/v2/users/me/children/{id}
+      summary: getUsageSummary operation
       responses:
-        '200':
+        "200":
           description: Success
-        '400':
-          description: Bad Request
-        '401':
+          content:
+            application/json:
+              schema:
+                type: object
+        "401":
           description: Unauthorized
-        '500':
-          description: Internal Server Error
-      parameters:
-      - name: id
-        in: path
-        required: true
-        schema:
-          type: string
+  /users/me:
+    get:
+      summary: getProfile operation
+      responses:
+        "200":
+          description: Success
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/UserProfile"
+        "401":
+          description: Unauthorized
     patch:
-      summary: PATCH /api/v2/users/me/children/{id}
+      summary: updateProfile operation
       responses:
-        '200':
+        "200":
           description: Success
-        '400':
-          description: Bad Request
-        '401':
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/UserProfile"
+        "401":
           description: Unauthorized
-        '500':
-          description: Internal Server Error
-      parameters:
-      - name: id
-        in: path
-        required: true
-        schema:
-          type: string
-    delete:
-      summary: DELETE /api/v2/users/me/children/{id}
-      responses:
-        '200':
-          description: Success
-        '400':
-          description: Bad Request
-        '401':
-          description: Unauthorized
-        '500':
-          description: Internal Server Error
-      parameters:
-      - name: id
-        in: path
-        required: true
-        schema:
-          type: string
-  /api/v2/media/stories/{id}/media:
-    post:
-      summary: POST /api/v2/media/stories/{id}/media
-      responses:
-        '400':
-          description: Bad Request
-        '401':
-          description: Unauthorized
-        '500':
-          description: Internal Server Error
-        '201':
-          description: Created
-      parameters:
-      - name: id
-        in: path
-        required: true
-        schema:
-          type: string
-    get:
-      summary: GET /api/v2/media/stories/{id}/media
-      responses:
-        '200':
-          description: Success
-        '400':
-          description: Bad Request
-        '401':
-          description: Unauthorized
-        '500':
-          description: Internal Server Error
-      parameters:
-      - name: id
-        in: path
-        required: true
-        schema:
-          type: string
-  /api/v2/media/stories/{id}/illustrations:
-    post:
-      summary: POST /api/v2/media/stories/{id}/illustrations
-      responses:
-        '400':
-          description: Bad Request
-        '401':
-          description: Unauthorized
-        '500':
-          description: Internal Server Error
-        '201':
-          description: Created
-      parameters:
-      - name: id
-        in: path
-        required: true
-        schema:
-          type: string
-    get:
-      summary: GET /api/v2/media/stories/{id}/illustrations
-      responses:
-        '200':
-          description: Success
-        '400':
-          description: Bad Request
-        '401':
-          description: Unauthorized
-        '500':
-          description: Internal Server Error
-      parameters:
-      - name: id
-        in: path
-        required: true
-        schema:
-          type: string
-  /api/v2/media/stories/{id}/illustrations/retry:
-    post:
-      summary: POST /api/v2/media/stories/{id}/illustrations/retry
-      responses:
-        '400':
-          description: Bad Request
-        '401':
-          description: Unauthorized
-        '500':
-          description: Internal Server Error
-        '201':
-          description: Created
-      parameters:
-      - name: id
-        in: path
-        required: true
-        schema:
-          type: string
-  /api/v2/media/stories/{id}/illustrations/{pageNumber}/regenerate:
-    post:
-      summary: POST /api/v2/media/stories/{id}/illustrations/{pageNumber}/regenerate
-      responses:
-        '400':
-          description: Bad Request
-        '401':
-          description: Unauthorized
-        '500':
-          description: Internal Server Error
-        '201':
-          description: Created
-      parameters:
-      - name: id
-        in: path
-        required: true
-        schema:
-          type: string
-      - name: pageNumber
-        in: path
-        required: true
-        schema:
-          type: string
-  /api/v2/media/media/{id}/status:
-    get:
-      summary: GET /api/v2/media/media/{id}/status
-      responses:
-        '200':
-          description: Success
-        '400':
-          description: Bad Request
-        '401':
-          description: Unauthorized
-        '500':
-          description: Internal Server Error
-      parameters:
-      - name: id
-        in: path
-        required: true
-        schema:
-          type: string
-  /api/v2/media/stories/{id}/characters:
-    post:
-      summary: POST /api/v2/media/stories/{id}/characters
-      responses:
-        '400':
-          description: Bad Request
-        '401':
-          description: Unauthorized
-        '500':
-          description: Internal Server Error
-        '201':
-          description: Created
-      parameters:
-      - name: id
-        in: path
-        required: true
-        schema:
-          type: string
-    get:
-      summary: GET /api/v2/media/stories/{id}/characters
-      responses:
-        '200':
-          description: Success
-        '400':
-          description: Bad Request
-        '401':
-          description: Unauthorized
-        '500':
-          description: Internal Server Error
-      parameters:
-      - name: id
-        in: path
-        required: true
-        schema:
-          type: string
-  /api/v2/media/characters/{id}:
-    get:
-      summary: GET /api/v2/media/characters/{id}
-      responses:
-        '200':
-          description: Success
-        '400':
-          description: Bad Request
-        '401':
-          description: Unauthorized
-        '500':
-          description: Internal Server Error
-      parameters:
-      - name: id
-        in: path
-        required: true
-        schema:
-          type: string
-  /api/v2/media/stories/{id}/export/pdf:
-    get:
-      summary: GET /api/v2/media/stories/{id}/export/pdf
-      responses:
-        '200':
-          description: Success
-        '400':
-          description: Bad Request
-        '401':
-          description: Unauthorized
-        '500':
-          description: Internal Server Error
-      parameters:
-      - name: id
-        in: path
-        required: true
-        schema:
-          type: string
-    post:
-      summary: POST /api/v2/media/stories/{id}/export/pdf
-      responses:
-        '400':
-          description: Bad Request
-        '401':
-          description: Unauthorized
-        '500':
-          description: Internal Server Error
-        '201':
-          description: Created
-      parameters:
-      - name: id
-        in: path
-        required: true
-        schema:
-          type: string
-  /api/v2/media/stories/{id}/export/txt:
-    get:
-      summary: GET /api/v2/media/stories/{id}/export/txt
-      responses:
-        '200':
-          description: Success
-        '400':
-          description: Bad Request
-        '401':
-          description: Unauthorized
-        '500':
-          description: Internal Server Error
-      parameters:
-      - name: id
-        in: path
-        required: true
-        schema:
-          type: string
-    post:
-      summary: POST /api/v2/media/stories/{id}/export/txt
-      responses:
-        '400':
-          description: Bad Request
-        '401':
-          description: Unauthorized
-        '500':
-          description: Internal Server Error
-        '201':
-          description: Created
-      parameters:
-      - name: id
-        in: path
-        required: true
-        schema:
-          type: string
-  /api/v2/media/stories/{id}/export/audio:
-    get:
-      summary: GET /api/v2/media/stories/{id}/export/audio
-      responses:
-        '200':
-          description: Success
-        '400':
-          description: Bad Request
-        '401':
-          description: Unauthorized
-        '500':
-          description: Internal Server Error
-      parameters:
-      - name: id
-        in: path
-        required: true
-        schema:
-          type: string
-    post:
-      summary: POST /api/v2/media/stories/{id}/export/audio
-      responses:
-        '400':
-          description: Bad Request
-        '401':
-          description: Unauthorized
-        '500':
-          description: Internal Server Error
-        '201':
-          description: Created
-      parameters:
-      - name: id
-        in: path
-        required: true
-        schema:
-          type: string
-  /api/v2/media/stories/{id}/export/zip:
-    get:
-      summary: GET /api/v2/media/stories/{id}/export/zip
-      responses:
-        '200':
-          description: Success
-        '400':
-          description: Bad Request
-        '401':
-          description: Unauthorized
-        '500':
-          description: Internal Server Error
-      parameters:
-      - name: id
-        in: path
-        required: true
-        schema:
-          type: string
-    post:
-      summary: POST /api/v2/media/stories/{id}/export/zip
-      responses:
-        '400':
-          description: Bad Request
-        '401':
-          description: Unauthorized
-        '500':
-          description: Internal Server Error
-        '201':
-          description: Created
-      parameters:
-      - name: id
-        in: path
-        required: true
-        schema:
-          type: string
-  /api/v2/users/me/credits:
-    get:
-      summary: GET /api/v2/users/me/credits
-      responses:
-        '200':
-          description: Success
-        '400':
-          description: Bad Request
-        '401':
-          description: Unauthorized
-        '500':
-          description: Internal Server Error
-  /api/v2/billing/config:
-    get:
-      summary: GET /api/v2/billing/config
-      responses:
-        '200':
-          description: Success
-        '400':
-          description: Bad Request
-        '401':
-          description: Unauthorized
-        '500':
-          description: Internal Server Error
-      security: []
-  /api/v2/billing/checkout:
-    post:
-      summary: POST /api/v2/billing/checkout
-      responses:
-        '400':
-          description: Bad Request
-        '401':
-          description: Unauthorized
-        '500':
-          description: Internal Server Error
-        '201':
-          description: Created
-      security: []
-  /api/v2/billing/webhook/{provider}:
-    post:
-      summary: POST /api/v2/billing/webhook/{provider}
-      responses:
-        '400':
-          description: Bad Request
-        '401':
-          description: Unauthorized
-        '500':
-          description: Internal Server Error
-        '201':
-          description: Created
-      security: []
-      parameters:
-      - name: provider
-        in: path
-        required: true
-        schema:
-          type: string
-  /api/v2/health:
-    get:
-      summary: GET /api/v2/health
-      responses:
-        '200':
-          description: Success
-        '400':
-          description: Bad Request
-        '401':
-          description: Unauthorized
-        '500':
-          description: Internal Server Error
-      security: []
-  /api/v2/health/live:
-    get:
-      summary: GET /api/v2/health/live
-      responses:
-        '200':
-          description: Success
-        '400':
-          description: Bad Request
-        '401':
-          description: Unauthorized
-        '500':
-          description: Internal Server Error
-      security: []
-  /api/v2/health/ready:
-    get:
-      summary: GET /api/v2/health/ready
-      responses:
-        '200':
-          description: Success
-        '400':
-          description: Bad Request
-        '401':
-          description: Unauthorized
-        '500':
-          description: Internal Server Error
-      security: []
-  /api/v2/health/version:
-    get:
-      summary: GET /api/v2/health/version
-      responses:
-        '200':
-          description: Success
-        '400':
-          description: Bad Request
-        '401':
-          description: Unauthorized
-        '500':
-          description: Internal Server Error
-      security: []
-  /api/v2/admin/dashboard/overview:
-    get:
-      summary: GET /api/v2/admin/dashboard/overview
-      responses:
-        '200':
-          description: Success
-        '400':
-          description: Bad Request
-        '401':
-          description: Unauthorized
-        '500':
-          description: Internal Server Error
-      description: 'Required roles: Role.ADMIN, Role.SUPER_ADMIN'
-  /api/v2/admin/users:
-    get:
-      summary: GET /api/v2/admin/users
-      responses:
-        '200':
-          description: Success
-        '400':
-          description: Bad Request
-        '401':
-          description: Unauthorized
-        '500':
-          description: Internal Server Error
-      description: 'Required roles: Role.ADMIN, Role.SUPER_ADMIN'
-  /api/v2/admin/subscriptions:
-    get:
-      summary: GET /api/v2/admin/subscriptions
-      responses:
-        '200':
-          description: Success
-        '400':
-          description: Bad Request
-        '401':
-          description: Unauthorized
-        '500':
-          description: Internal Server Error
-      description: 'Required roles: Role.ADMIN, Role.SUPER_ADMIN'
-  /api/v2/admin/usage:
-    get:
-      summary: GET /api/v2/admin/usage
-      responses:
-        '200':
-          description: Success
-        '400':
-          description: Bad Request
-        '401':
-          description: Unauthorized
-        '500':
-          description: Internal Server Error
-      description: 'Required roles: Role.ADMIN, Role.SUPER_ADMIN'
-  /api/v2/admin/commerce/customers/{id}/subscription/activate:
-    post:
-      summary: POST /api/v2/admin/commerce/customers/{id}/subscription/activate
-      responses:
-        '400':
-          description: Bad Request
-        '401':
-          description: Unauthorized
-        '500':
-          description: Internal Server Error
-        '201':
-          description: Created
-      parameters:
-      - name: id
-        in: path
-        required: true
-        schema:
-          type: string
-  /api/v2/auth/login:
-    post:
-      summary: POST /api/v2/auth/login
-      responses:
-        '400':
-          description: Bad Request
-        '401':
-          description: Unauthorized
-        '500':
-          description: Internal Server Error
-        '201':
-          description: Created
-      security: []
-  /api/v2/auth/register:
-    post:
-      summary: POST /api/v2/auth/register
-      responses:
-        '400':
-          description: Bad Request
-        '401':
-          description: Unauthorized
-        '500':
-          description: Internal Server Error
-        '201':
-          description: Created
-      security: []
-  /api/v2/auth/verify-email:
-    post:
-      summary: POST /api/v2/auth/verify-email
-      responses:
-        '400':
-          description: Bad Request
-        '401':
-          description: Unauthorized
-        '500':
-          description: Internal Server Error
-        '201':
-          description: Created
-      security: []
-  /api/v2/auth/resend-confirmation:
-    post:
-      summary: POST /api/v2/auth/resend-confirmation
-      responses:
-        '400':
-          description: Bad Request
-        '401':
-          description: Unauthorized
-        '500':
-          description: Internal Server Error
-        '201':
-          description: Created
-      security: []
-  /api/v2/auth/logout:
-    post:
-      summary: POST /api/v2/auth/logout
-      responses:
-        '400':
-          description: Bad Request
-        '401':
-          description: Unauthorized
-        '500':
-          description: Internal Server Error
-        '201':
-          description: Created
-  /api/v2/auth/me:
-    get:
-      summary: GET /api/v2/auth/me
-      responses:
-        '200':
-          description: Success
-        '400':
-          description: Bad Request
-        '401':
-          description: Unauthorized
-        '500':
-          description: Internal Server Error
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/UpdateProfileDto"

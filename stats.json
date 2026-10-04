@@ -1,0 +1,11 @@
+{
+  "controllers": 16,
+  "routesDiscovered": 74,
+  "dtosDiscovered": 124,
+  "withBody": 19,
+  "withQuery": 0,
+  "withPathParams": 41,
+  "publicRoutes": 15,
+  "authRoutes": 59,
+  "rbacRoutes": 5
+}
