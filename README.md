@@ -1,9 +1,8 @@
 ﻿# Najmah AI Story Platform API Contract
 
-This repository holds the canonical API contract for the Najmah AI Story Platform backend.
+This repository documents the canonical API surface derived from the Backend Core source, with separately documented verified production runtime exceptions.
 
 ## Overview
-The contract documents all /api/v2 endpoints, strictly matching the production runtime behavior of the Backend Core application.
 It includes all authentication requirements, expected request schemas, and responses for the following modules:
 - Authentication & Users
 - Stories & Illustrations
