@@ -1,2 +1,1 @@
-# Production Notes
-The current production backend uses /api/v2 and this repository is a contract archive, not the deployment repository.
+# Production Notes\n- The backend operates entirely on /api/v2.\n- This repository is a standalone source-of-truth canonical contract.\n- Images and audio media are delivered through signed URLs rather than permanent public links.

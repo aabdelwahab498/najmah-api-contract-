@@ -1,2 +1,1 @@
-# Auth Contract
-Authentication / Bearer token behavior using Supabase.
+# Auth Contract\n- Authentication uses Bearer token format.\n- SUPABASE_SERVICE_ROLE_KEY MUST remain absent from frontend and backend API context.\n- Worker jobs use IS_WORKER=true internally.

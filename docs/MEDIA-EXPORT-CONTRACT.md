@@ -1,2 +1,1 @@
-# Media Export Contract
-Rules for PDF, TXT, ZIP, MP3 exports and required credits.
+# Media Export Contract\n- Support for PDF, ZIP, TXT, MP3 exports.\n- Exports are strictly scoped via upsert: false and stored in story-exports bucket.\n- All exports require explicit user ownership.

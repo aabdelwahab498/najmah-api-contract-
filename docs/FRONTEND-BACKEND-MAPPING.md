@@ -1,2 +1,1 @@
-# Frontend-Backend Mapping
-Defines how the frontend interacts with the V2 API.
+# Frontend-Backend Mapping\n- All endpoints use the /api/v2 base URL.\n- The frontend interacts with authentication via Supabase standard bearer tokens.\n- Roles are determined by has_role custom claim.

@@ -1,2 +1,1 @@
-# Error Contract
-Standardized error response format and known error codes.
+# Error Contract\nStandardized error codes returned as JSON objects with statusCode and message.

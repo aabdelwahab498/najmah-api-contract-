@@ -4,8 +4,7 @@ info:
   version: 2.0.0
   description: Canonical API contract for Najmah AI Story Platform production backend.
 servers:
-  - url: /api/v2
-    description: Production V2 API
+- url: /
 components:
   securitySchemes:
     bearerAuth:
@@ -13,119 +12,1141 @@ components:
       scheme: bearer
       bearerFormat: JWT
 security:
-  - bearerAuth: []
+- bearerAuth: []
 paths:
-  /auth/me:
+  /api/v2:
     get:
-      summary: Current user profile
+      summary: GET /api/v2
       responses:
         '200':
-          description: User profile
-  /children:
-    get:
-      summary: List children
-      responses:
-        '200':
-          description: OK
-  /stories:
-    post:
-      summary: Story creation
-      responses:
-        '201':
-          description: Story created
-    get:
-      summary: Story retrieval
-      responses:
-        '200':
-          description: OK
-  /stories/trial:
-    post:
-      summary: Trial story (SOURCE ONLY - runtime not re-verified)
-      responses:
-        '201':
-          description: Trial story created
-  /stories/quota:
-    get:
-      summary: Story quota
-      responses:
-        '200':
-          description: OK
-  /stories/{id}/status:
-    get:
-      summary: Story status
-      responses:
-        '200':
-          description: OK
-  /media/illustrations:
-    post:
-      summary: Generate illustrations
-      responses:
-        '201':
-          description: Accepted
-  /media/audio:
-    post:
-      summary: Narration audio
-      responses:
-        '201':
-          description: Accepted
-  /export/pdf:
-    post:
-      summary: PDF export
-      responses:
-        '200':
-          description: OK
-  /export/txt:
-    post:
-      summary: TXT export
-      responses:
-        '200':
-          description: OK
-  /export/mp3:
-    post:
-      summary: MP3 export
-      responses:
-        '200':
-          description: OK
-  /export/zip:
-    post:
-      summary: ZIP export
-      responses:
-        '200':
-          description: OK
-  /subscriptions/plans:
-    get:
-      summary: Subscription plans
-      responses:
-        '200':
-          description: OK
-  /subscriptions/me:
-    get:
-      summary: Subscription state
-      responses:
-        '200':
-          description: OK
-  /billing/checkout:
-    post:
-      summary: Billing endpoints
-      responses:
-        '200':
-          description: OK
-  /usage/credits:
-    get:
-      summary: Usage and credits
-      responses:
-        '200':
-          description: OK
-  /admin/stats:
-    get:
-      summary: Admin endpoints
-      responses:
-        '200':
-          description: OK
-  /health:
-    get:
-      summary: Health endpoints
+          description: Success
+        '400':
+          description: Bad Request
+        '401':
+          description: Unauthorized
+        '500':
+          description: Internal Server Error
       security: []
+  /api/v2/users/me/usage:
+    get:
+      summary: GET /api/v2/users/me/usage
       responses:
         '200':
-          description: OK
+          description: Success
+        '400':
+          description: Bad Request
+        '401':
+          description: Unauthorized
+        '500':
+          description: Internal Server Error
+  /api/v2/users/me:
+    get:
+      summary: GET /api/v2/users/me
+      responses:
+        '200':
+          description: Success
+        '400':
+          description: Bad Request
+        '401':
+          description: Unauthorized
+        '500':
+          description: Internal Server Error
+    patch:
+      summary: PATCH /api/v2/users/me
+      responses:
+        '200':
+          description: Success
+        '400':
+          description: Bad Request
+        '401':
+          description: Unauthorized
+        '500':
+          description: Internal Server Error
+  /api/v2/subscriptions/plans:
+    get:
+      summary: GET /api/v2/subscriptions/plans
+      responses:
+        '200':
+          description: Success
+        '400':
+          description: Bad Request
+        '401':
+          description: Unauthorized
+        '500':
+          description: Internal Server Error
+      security: []
+  /api/v2/subscriptions/compare:
+    get:
+      summary: GET /api/v2/subscriptions/compare
+      responses:
+        '200':
+          description: Success
+        '400':
+          description: Bad Request
+        '401':
+          description: Unauthorized
+        '500':
+          description: Internal Server Error
+      security: []
+  /api/v2/users/me/subscription:
+    get:
+      summary: GET /api/v2/users/me/subscription
+      responses:
+        '200':
+          description: Success
+        '400':
+          description: Bad Request
+        '401':
+          description: Unauthorized
+        '500':
+          description: Internal Server Error
+  /api/v2/users/me/features:
+    get:
+      summary: GET /api/v2/users/me/features
+      responses:
+        '200':
+          description: Success
+        '400':
+          description: Bad Request
+        '401':
+          description: Unauthorized
+        '500':
+          description: Internal Server Error
+  /api/v2/stories/trial:
+    post:
+      summary: POST /api/v2/stories/trial
+      responses:
+        '400':
+          description: Bad Request
+        '401':
+          description: Unauthorized
+        '500':
+          description: Internal Server Error
+        '201':
+          description: Created
+      security: []
+  /api/v2/stories:
+    post:
+      summary: POST /api/v2/stories
+      responses:
+        '400':
+          description: Bad Request
+        '401':
+          description: Unauthorized
+        '500':
+          description: Internal Server Error
+        '201':
+          description: Created
+      security: []
+    get:
+      summary: GET /api/v2/stories
+      responses:
+        '200':
+          description: Success
+        '400':
+          description: Bad Request
+        '401':
+          description: Unauthorized
+        '500':
+          description: Internal Server Error
+      security: []
+  /api/v2/stories/child/{childId}:
+    get:
+      summary: GET /api/v2/stories/child/{childId}
+      responses:
+        '200':
+          description: Success
+        '400':
+          description: Bad Request
+        '401':
+          description: Unauthorized
+        '500':
+          description: Internal Server Error
+      parameters:
+      - name: childId
+        in: path
+        required: true
+        schema:
+          type: string
+  /api/v2/stories/{id}:
+    get:
+      summary: GET /api/v2/stories/{id}
+      responses:
+        '200':
+          description: Success
+        '400':
+          description: Bad Request
+        '401':
+          description: Unauthorized
+        '500':
+          description: Internal Server Error
+      parameters:
+      - name: id
+        in: path
+        required: true
+        schema:
+          type: string
+    delete:
+      summary: DELETE /api/v2/stories/{id}
+      responses:
+        '200':
+          description: Success
+        '400':
+          description: Bad Request
+        '401':
+          description: Unauthorized
+        '500':
+          description: Internal Server Error
+      parameters:
+      - name: id
+        in: path
+        required: true
+        schema:
+          type: string
+  /api/v2/stories/{id}/status:
+    patch:
+      summary: PATCH /api/v2/stories/{id}/status
+      responses:
+        '200':
+          description: Success
+        '400':
+          description: Bad Request
+        '401':
+          description: Unauthorized
+        '500':
+          description: Internal Server Error
+      parameters:
+      - name: id
+        in: path
+        required: true
+        schema:
+          type: string
+  /api/v2/stories/{id}/retry:
+    post:
+      summary: POST /api/v2/stories/{id}/retry
+      responses:
+        '400':
+          description: Bad Request
+        '401':
+          description: Unauthorized
+        '500':
+          description: Internal Server Error
+        '201':
+          description: Created
+      parameters:
+      - name: id
+        in: path
+        required: true
+        schema:
+          type: string
+  /api/v2/stories/plan:
+    post:
+      summary: POST /api/v2/stories/plan
+      responses:
+        '400':
+          description: Bad Request
+        '401':
+          description: Unauthorized
+        '500':
+          description: Internal Server Error
+        '201':
+          description: Created
+  /api/v2/stories/{id}/export/pdf:
+    get:
+      summary: GET /api/v2/stories/{id}/export/pdf
+      responses:
+        '200':
+          description: Success
+        '400':
+          description: Bad Request
+        '401':
+          description: Unauthorized
+        '500':
+          description: Internal Server Error
+      parameters:
+      - name: id
+        in: path
+        required: true
+        schema:
+          type: string
+    post:
+      summary: POST /api/v2/stories/{id}/export/pdf
+      responses:
+        '400':
+          description: Bad Request
+        '401':
+          description: Unauthorized
+        '500':
+          description: Internal Server Error
+        '201':
+          description: Created
+      parameters:
+      - name: id
+        in: path
+        required: true
+        schema:
+          type: string
+  /api/v2/stories/{id}/export/txt:
+    get:
+      summary: GET /api/v2/stories/{id}/export/txt
+      responses:
+        '200':
+          description: Success
+        '400':
+          description: Bad Request
+        '401':
+          description: Unauthorized
+        '500':
+          description: Internal Server Error
+      parameters:
+      - name: id
+        in: path
+        required: true
+        schema:
+          type: string
+    post:
+      summary: POST /api/v2/stories/{id}/export/txt
+      responses:
+        '400':
+          description: Bad Request
+        '401':
+          description: Unauthorized
+        '500':
+          description: Internal Server Error
+        '201':
+          description: Created
+      parameters:
+      - name: id
+        in: path
+        required: true
+        schema:
+          type: string
+  /api/v2/stories/{id}/export/audio:
+    get:
+      summary: GET /api/v2/stories/{id}/export/audio
+      responses:
+        '200':
+          description: Success
+        '400':
+          description: Bad Request
+        '401':
+          description: Unauthorized
+        '500':
+          description: Internal Server Error
+      parameters:
+      - name: id
+        in: path
+        required: true
+        schema:
+          type: string
+    post:
+      summary: POST /api/v2/stories/{id}/export/audio
+      responses:
+        '400':
+          description: Bad Request
+        '401':
+          description: Unauthorized
+        '500':
+          description: Internal Server Error
+        '201':
+          description: Created
+      parameters:
+      - name: id
+        in: path
+        required: true
+        schema:
+          type: string
+  /api/v2/stories/{id}/export/zip:
+    get:
+      summary: GET /api/v2/stories/{id}/export/zip
+      responses:
+        '200':
+          description: Success
+        '400':
+          description: Bad Request
+        '401':
+          description: Unauthorized
+        '500':
+          description: Internal Server Error
+      parameters:
+      - name: id
+        in: path
+        required: true
+        schema:
+          type: string
+    post:
+      summary: POST /api/v2/stories/{id}/export/zip
+      responses:
+        '400':
+          description: Bad Request
+        '401':
+          description: Unauthorized
+        '500':
+          description: Internal Server Error
+        '201':
+          description: Created
+      parameters:
+      - name: id
+        in: path
+        required: true
+        schema:
+          type: string
+  /api/v2/metrics:
+    get:
+      summary: GET /api/v2/metrics
+      responses:
+        '200':
+          description: Success
+        '400':
+          description: Bad Request
+        '401':
+          description: Unauthorized
+        '500':
+          description: Internal Server Error
+      security: []
+  /api/v2/media/stories/{storyId}/audio:
+    post:
+      summary: POST /api/v2/media/stories/{storyId}/audio
+      responses:
+        '400':
+          description: Bad Request
+        '401':
+          description: Unauthorized
+        '500':
+          description: Internal Server Error
+        '201':
+          description: Created
+      parameters:
+      - name: storyId
+        in: path
+        required: true
+        schema:
+          type: string
+    get:
+      summary: GET /api/v2/media/stories/{storyId}/audio
+      responses:
+        '200':
+          description: Success
+        '400':
+          description: Bad Request
+        '401':
+          description: Unauthorized
+        '500':
+          description: Internal Server Error
+      parameters:
+      - name: storyId
+        in: path
+        required: true
+        schema:
+          type: string
+    delete:
+      summary: DELETE /api/v2/media/stories/{storyId}/audio
+      responses:
+        '200':
+          description: Success
+        '400':
+          description: Bad Request
+        '401':
+          description: Unauthorized
+        '500':
+          description: Internal Server Error
+      parameters:
+      - name: storyId
+        in: path
+        required: true
+        schema:
+          type: string
+  /api/v2/media/stories/{storyId}/audio/retry:
+    post:
+      summary: POST /api/v2/media/stories/{storyId}/audio/retry
+      responses:
+        '400':
+          description: Bad Request
+        '401':
+          description: Unauthorized
+        '500':
+          description: Internal Server Error
+        '201':
+          description: Created
+      parameters:
+      - name: storyId
+        in: path
+        required: true
+        schema:
+          type: string
+  /api/v2/media/tts:
+    post:
+      summary: POST /api/v2/media/tts
+      responses:
+        '400':
+          description: Bad Request
+        '401':
+          description: Unauthorized
+        '500':
+          description: Internal Server Error
+        '201':
+          description: Created
+  /api/v2/me:
+    get:
+      summary: GET /api/v2/me
+      responses:
+        '200':
+          description: Success
+        '400':
+          description: Bad Request
+        '401':
+          description: Unauthorized
+        '500':
+          description: Internal Server Error
+  /api/v2/users/me/children:
+    get:
+      summary: GET /api/v2/users/me/children
+      responses:
+        '200':
+          description: Success
+        '400':
+          description: Bad Request
+        '401':
+          description: Unauthorized
+        '500':
+          description: Internal Server Error
+    post:
+      summary: POST /api/v2/users/me/children
+      responses:
+        '400':
+          description: Bad Request
+        '401':
+          description: Unauthorized
+        '500':
+          description: Internal Server Error
+        '201':
+          description: Created
+  /api/v2/users/me/children/{id}:
+    get:
+      summary: GET /api/v2/users/me/children/{id}
+      responses:
+        '200':
+          description: Success
+        '400':
+          description: Bad Request
+        '401':
+          description: Unauthorized
+        '500':
+          description: Internal Server Error
+      parameters:
+      - name: id
+        in: path
+        required: true
+        schema:
+          type: string
+    patch:
+      summary: PATCH /api/v2/users/me/children/{id}
+      responses:
+        '200':
+          description: Success
+        '400':
+          description: Bad Request
+        '401':
+          description: Unauthorized
+        '500':
+          description: Internal Server Error
+      parameters:
+      - name: id
+        in: path
+        required: true
+        schema:
+          type: string
+    delete:
+      summary: DELETE /api/v2/users/me/children/{id}
+      responses:
+        '200':
+          description: Success
+        '400':
+          description: Bad Request
+        '401':
+          description: Unauthorized
+        '500':
+          description: Internal Server Error
+      parameters:
+      - name: id
+        in: path
+        required: true
+        schema:
+          type: string
+  /api/v2/media/stories/{id}/media:
+    post:
+      summary: POST /api/v2/media/stories/{id}/media
+      responses:
+        '400':
+          description: Bad Request
+        '401':
+          description: Unauthorized
+        '500':
+          description: Internal Server Error
+        '201':
+          description: Created
+      parameters:
+      - name: id
+        in: path
+        required: true
+        schema:
+          type: string
+    get:
+      summary: GET /api/v2/media/stories/{id}/media
+      responses:
+        '200':
+          description: Success
+        '400':
+          description: Bad Request
+        '401':
+          description: Unauthorized
+        '500':
+          description: Internal Server Error
+      parameters:
+      - name: id
+        in: path
+        required: true
+        schema:
+          type: string
+  /api/v2/media/stories/{id}/illustrations:
+    post:
+      summary: POST /api/v2/media/stories/{id}/illustrations
+      responses:
+        '400':
+          description: Bad Request
+        '401':
+          description: Unauthorized
+        '500':
+          description: Internal Server Error
+        '201':
+          description: Created
+      parameters:
+      - name: id
+        in: path
+        required: true
+        schema:
+          type: string
+    get:
+      summary: GET /api/v2/media/stories/{id}/illustrations
+      responses:
+        '200':
+          description: Success
+        '400':
+          description: Bad Request
+        '401':
+          description: Unauthorized
+        '500':
+          description: Internal Server Error
+      parameters:
+      - name: id
+        in: path
+        required: true
+        schema:
+          type: string
+  /api/v2/media/stories/{id}/illustrations/retry:
+    post:
+      summary: POST /api/v2/media/stories/{id}/illustrations/retry
+      responses:
+        '400':
+          description: Bad Request
+        '401':
+          description: Unauthorized
+        '500':
+          description: Internal Server Error
+        '201':
+          description: Created
+      parameters:
+      - name: id
+        in: path
+        required: true
+        schema:
+          type: string
+  /api/v2/media/stories/{id}/illustrations/{pageNumber}/regenerate:
+    post:
+      summary: POST /api/v2/media/stories/{id}/illustrations/{pageNumber}/regenerate
+      responses:
+        '400':
+          description: Bad Request
+        '401':
+          description: Unauthorized
+        '500':
+          description: Internal Server Error
+        '201':
+          description: Created
+      parameters:
+      - name: id
+        in: path
+        required: true
+        schema:
+          type: string
+      - name: pageNumber
+        in: path
+        required: true
+        schema:
+          type: string
+  /api/v2/media/media/{id}/status:
+    get:
+      summary: GET /api/v2/media/media/{id}/status
+      responses:
+        '200':
+          description: Success
+        '400':
+          description: Bad Request
+        '401':
+          description: Unauthorized
+        '500':
+          description: Internal Server Error
+      parameters:
+      - name: id
+        in: path
+        required: true
+        schema:
+          type: string
+  /api/v2/media/stories/{id}/characters:
+    post:
+      summary: POST /api/v2/media/stories/{id}/characters
+      responses:
+        '400':
+          description: Bad Request
+        '401':
+          description: Unauthorized
+        '500':
+          description: Internal Server Error
+        '201':
+          description: Created
+      parameters:
+      - name: id
+        in: path
+        required: true
+        schema:
+          type: string
+    get:
+      summary: GET /api/v2/media/stories/{id}/characters
+      responses:
+        '200':
+          description: Success
+        '400':
+          description: Bad Request
+        '401':
+          description: Unauthorized
+        '500':
+          description: Internal Server Error
+      parameters:
+      - name: id
+        in: path
+        required: true
+        schema:
+          type: string
+  /api/v2/media/characters/{id}:
+    get:
+      summary: GET /api/v2/media/characters/{id}
+      responses:
+        '200':
+          description: Success
+        '400':
+          description: Bad Request
+        '401':
+          description: Unauthorized
+        '500':
+          description: Internal Server Error
+      parameters:
+      - name: id
+        in: path
+        required: true
+        schema:
+          type: string
+  /api/v2/media/stories/{id}/export/pdf:
+    get:
+      summary: GET /api/v2/media/stories/{id}/export/pdf
+      responses:
+        '200':
+          description: Success
+        '400':
+          description: Bad Request
+        '401':
+          description: Unauthorized
+        '500':
+          description: Internal Server Error
+      parameters:
+      - name: id
+        in: path
+        required: true
+        schema:
+          type: string
+    post:
+      summary: POST /api/v2/media/stories/{id}/export/pdf
+      responses:
+        '400':
+          description: Bad Request
+        '401':
+          description: Unauthorized
+        '500':
+          description: Internal Server Error
+        '201':
+          description: Created
+      parameters:
+      - name: id
+        in: path
+        required: true
+        schema:
+          type: string
+  /api/v2/media/stories/{id}/export/txt:
+    get:
+      summary: GET /api/v2/media/stories/{id}/export/txt
+      responses:
+        '200':
+          description: Success
+        '400':
+          description: Bad Request
+        '401':
+          description: Unauthorized
+        '500':
+          description: Internal Server Error
+      parameters:
+      - name: id
+        in: path
+        required: true
+        schema:
+          type: string
+    post:
+      summary: POST /api/v2/media/stories/{id}/export/txt
+      responses:
+        '400':
+          description: Bad Request
+        '401':
+          description: Unauthorized
+        '500':
+          description: Internal Server Error
+        '201':
+          description: Created
+      parameters:
+      - name: id
+        in: path
+        required: true
+        schema:
+          type: string
+  /api/v2/media/stories/{id}/export/audio:
+    get:
+      summary: GET /api/v2/media/stories/{id}/export/audio
+      responses:
+        '200':
+          description: Success
+        '400':
+          description: Bad Request
+        '401':
+          description: Unauthorized
+        '500':
+          description: Internal Server Error
+      parameters:
+      - name: id
+        in: path
+        required: true
+        schema:
+          type: string
+    post:
+      summary: POST /api/v2/media/stories/{id}/export/audio
+      responses:
+        '400':
+          description: Bad Request
+        '401':
+          description: Unauthorized
+        '500':
+          description: Internal Server Error
+        '201':
+          description: Created
+      parameters:
+      - name: id
+        in: path
+        required: true
+        schema:
+          type: string
+  /api/v2/media/stories/{id}/export/zip:
+    get:
+      summary: GET /api/v2/media/stories/{id}/export/zip
+      responses:
+        '200':
+          description: Success
+        '400':
+          description: Bad Request
+        '401':
+          description: Unauthorized
+        '500':
+          description: Internal Server Error
+      parameters:
+      - name: id
+        in: path
+        required: true
+        schema:
+          type: string
+    post:
+      summary: POST /api/v2/media/stories/{id}/export/zip
+      responses:
+        '400':
+          description: Bad Request
+        '401':
+          description: Unauthorized
+        '500':
+          description: Internal Server Error
+        '201':
+          description: Created
+      parameters:
+      - name: id
+        in: path
+        required: true
+        schema:
+          type: string
+  /api/v2/users/me/credits:
+    get:
+      summary: GET /api/v2/users/me/credits
+      responses:
+        '200':
+          description: Success
+        '400':
+          description: Bad Request
+        '401':
+          description: Unauthorized
+        '500':
+          description: Internal Server Error
+  /api/v2/billing/config:
+    get:
+      summary: GET /api/v2/billing/config
+      responses:
+        '200':
+          description: Success
+        '400':
+          description: Bad Request
+        '401':
+          description: Unauthorized
+        '500':
+          description: Internal Server Error
+      security: []
+  /api/v2/billing/checkout:
+    post:
+      summary: POST /api/v2/billing/checkout
+      responses:
+        '400':
+          description: Bad Request
+        '401':
+          description: Unauthorized
+        '500':
+          description: Internal Server Error
+        '201':
+          description: Created
+      security: []
+  /api/v2/billing/webhook/{provider}:
+    post:
+      summary: POST /api/v2/billing/webhook/{provider}
+      responses:
+        '400':
+          description: Bad Request
+        '401':
+          description: Unauthorized
+        '500':
+          description: Internal Server Error
+        '201':
+          description: Created
+      security: []
+      parameters:
+      - name: provider
+        in: path
+        required: true
+        schema:
+          type: string
+  /api/v2/health:
+    get:
+      summary: GET /api/v2/health
+      responses:
+        '200':
+          description: Success
+        '400':
+          description: Bad Request
+        '401':
+          description: Unauthorized
+        '500':
+          description: Internal Server Error
+      security: []
+  /api/v2/health/live:
+    get:
+      summary: GET /api/v2/health/live
+      responses:
+        '200':
+          description: Success
+        '400':
+          description: Bad Request
+        '401':
+          description: Unauthorized
+        '500':
+          description: Internal Server Error
+      security: []
+  /api/v2/health/ready:
+    get:
+      summary: GET /api/v2/health/ready
+      responses:
+        '200':
+          description: Success
+        '400':
+          description: Bad Request
+        '401':
+          description: Unauthorized
+        '500':
+          description: Internal Server Error
+      security: []
+  /api/v2/health/version:
+    get:
+      summary: GET /api/v2/health/version
+      responses:
+        '200':
+          description: Success
+        '400':
+          description: Bad Request
+        '401':
+          description: Unauthorized
+        '500':
+          description: Internal Server Error
+      security: []
+  /api/v2/admin/dashboard/overview:
+    get:
+      summary: GET /api/v2/admin/dashboard/overview
+      responses:
+        '200':
+          description: Success
+        '400':
+          description: Bad Request
+        '401':
+          description: Unauthorized
+        '500':
+          description: Internal Server Error
+      description: 'Required roles: Role.ADMIN, Role.SUPER_ADMIN'
+  /api/v2/admin/users:
+    get:
+      summary: GET /api/v2/admin/users
+      responses:
+        '200':
+          description: Success
+        '400':
+          description: Bad Request
+        '401':
+          description: Unauthorized
+        '500':
+          description: Internal Server Error
+      description: 'Required roles: Role.ADMIN, Role.SUPER_ADMIN'
+  /api/v2/admin/subscriptions:
+    get:
+      summary: GET /api/v2/admin/subscriptions
+      responses:
+        '200':
+          description: Success
+        '400':
+          description: Bad Request
+        '401':
+          description: Unauthorized
+        '500':
+          description: Internal Server Error
+      description: 'Required roles: Role.ADMIN, Role.SUPER_ADMIN'
+  /api/v2/admin/usage:
+    get:
+      summary: GET /api/v2/admin/usage
+      responses:
+        '200':
+          description: Success
+        '400':
+          description: Bad Request
+        '401':
+          description: Unauthorized
+        '500':
+          description: Internal Server Error
+      description: 'Required roles: Role.ADMIN, Role.SUPER_ADMIN'
+  /api/v2/admin/commerce/customers/{id}/subscription/activate:
+    post:
+      summary: POST /api/v2/admin/commerce/customers/{id}/subscription/activate
+      responses:
+        '400':
+          description: Bad Request
+        '401':
+          description: Unauthorized
+        '500':
+          description: Internal Server Error
+        '201':
+          description: Created
+      parameters:
+      - name: id
+        in: path
+        required: true
+        schema:
+          type: string
+  /api/v2/auth/login:
+    post:
+      summary: POST /api/v2/auth/login
+      responses:
+        '400':
+          description: Bad Request
+        '401':
+          description: Unauthorized
+        '500':
+          description: Internal Server Error
+        '201':
+          description: Created
+      security: []
+  /api/v2/auth/register:
+    post:
+      summary: POST /api/v2/auth/register
+      responses:
+        '400':
+          description: Bad Request
+        '401':
+          description: Unauthorized
+        '500':
+          description: Internal Server Error
+        '201':
+          description: Created
+      security: []
+  /api/v2/auth/verify-email:
+    post:
+      summary: POST /api/v2/auth/verify-email
+      responses:
+        '400':
+          description: Bad Request
+        '401':
+          description: Unauthorized
+        '500':
+          description: Internal Server Error
+        '201':
+          description: Created
+      security: []
+  /api/v2/auth/resend-confirmation:
+    post:
+      summary: POST /api/v2/auth/resend-confirmation
+      responses:
+        '400':
+          description: Bad Request
+        '401':
+          description: Unauthorized
+        '500':
+          description: Internal Server Error
+        '201':
+          description: Created
+      security: []
+  /api/v2/auth/logout:
+    post:
+      summary: POST /api/v2/auth/logout
+      responses:
+        '400':
+          description: Bad Request
+        '401':
+          description: Unauthorized
+        '500':
+          description: Internal Server Error
+        '201':
+          description: Created
+  /api/v2/auth/me:
+    get:
+      summary: GET /api/v2/auth/me
+      responses:
+        '200':
+          description: Success
+        '400':
+          description: Bad Request
+        '401':
+          description: Unauthorized
+        '500':
+          description: Internal Server Error
