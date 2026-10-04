@@ -1,0 +1,131 @@
+openapi: 3.0.3
+info:
+  title: Najmah API Contract
+  version: 2.0.0
+  description: Canonical API contract for Najmah AI Story Platform production backend.
+servers:
+  - url: /api/v2
+    description: Production V2 API
+components:
+  securitySchemes:
+    bearerAuth:
+      type: http
+      scheme: bearer
+      bearerFormat: JWT
+security:
+  - bearerAuth: []
+paths:
+  /auth/me:
+    get:
+      summary: Current user profile
+      responses:
+        '200':
+          description: User profile
+  /children:
+    get:
+      summary: List children
+      responses:
+        '200':
+          description: OK
+  /stories:
+    post:
+      summary: Story creation
+      responses:
+        '201':
+          description: Story created
+    get:
+      summary: Story retrieval
+      responses:
+        '200':
+          description: OK
+  /stories/trial:
+    post:
+      summary: Trial story (SOURCE ONLY - runtime not re-verified)
+      responses:
+        '201':
+          description: Trial story created
+  /stories/quota:
+    get:
+      summary: Story quota
+      responses:
+        '200':
+          description: OK
+  /stories/{id}/status:
+    get:
+      summary: Story status
+      responses:
+        '200':
+          description: OK
+  /media/illustrations:
+    post:
+      summary: Generate illustrations
+      responses:
+        '201':
+          description: Accepted
+  /media/audio:
+    post:
+      summary: Narration audio
+      responses:
+        '201':
+          description: Accepted
+  /export/pdf:
+    post:
+      summary: PDF export
+      responses:
+        '200':
+          description: OK
+  /export/txt:
+    post:
+      summary: TXT export
+      responses:
+        '200':
+          description: OK
+  /export/mp3:
+    post:
+      summary: MP3 export
+      responses:
+        '200':
+          description: OK
+  /export/zip:
+    post:
+      summary: ZIP export
+      responses:
+        '200':
+          description: OK
+  /subscriptions/plans:
+    get:
+      summary: Subscription plans
+      responses:
+        '200':
+          description: OK
+  /subscriptions/me:
+    get:
+      summary: Subscription state
+      responses:
+        '200':
+          description: OK
+  /billing/checkout:
+    post:
+      summary: Billing endpoints
+      responses:
+        '200':
+          description: OK
+  /usage/credits:
+    get:
+      summary: Usage and credits
+      responses:
+        '200':
+          description: OK
+  /admin/stats:
+    get:
+      summary: Admin endpoints
+      responses:
+        '200':
+          description: OK
+  /health:
+    get:
+      summary: Health endpoints
+      security: []
+      responses:
+        '200':
+          description: OK
